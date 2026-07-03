@@ -1,0 +1,488 @@
+<title>Gizlilik Politikası — Tasarrufla</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg:        #F5F7FA;
+    --surface:   #FFFFFF;
+    --header-bg: #0F1A2E;
+    --accent:    #2B5CE6;
+    --accent-lt: #EEF2FE;
+    --text:      #1A2540;
+    --subtle:    #6B7A99;
+    --divider:   #E4E8F2;
+    --green:     #0C9966;
+    --green-bg:  #EDFAF4;
+    --radius:    10px;
+  }
+
+  html { font-size: 16px; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── Header ── */
+  .site-header {
+    background: var(--header-bg);
+    padding: 28px 24px;
+    text-align: center;
+  }
+
+  .app-wordmark {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .app-icon {
+    width: 40px;
+    height: 40px;
+    background: linear-gradient(135deg, #2B5CE6 0%, #5B7CFA 100%);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(43,92,230,0.4);
+  }
+
+  .app-name {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #FFFFFF;
+    letter-spacing: -0.01em;
+  }
+
+  /* ── Document shell ── */
+  .doc-wrap {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+  }
+
+  .doc-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    border: 1px solid var(--divider);
+    box-shadow: 0 1px 4px rgba(15,26,46,0.06), 0 4px 24px rgba(15,26,46,0.04);
+    overflow: hidden;
+  }
+
+  /* ── Doc top ── */
+  .doc-head {
+    padding: 40px 48px 32px;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .doc-eyebrow {
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  .doc-title {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 1.75rem;
+    font-weight: normal;
+    color: var(--text);
+    line-height: 1.25;
+    text-wrap: balance;
+    margin-bottom: 16px;
+  }
+
+  .doc-meta {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    color: var(--subtle);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .doc-meta span { display: flex; align-items: center; gap: 5px; }
+
+  /* ── TLDR box ── */
+  .tldr {
+    background: var(--green-bg);
+    border-left: 3px solid var(--green);
+    padding: 18px 24px;
+    border-radius: 0 6px 6px 0;
+    margin: 32px 48px 0;
+  }
+
+  .tldr-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+
+  .tldr p {
+    font-size: 0.9rem;
+    color: #0A5C3B;
+    line-height: 1.55;
+  }
+
+  .tldr strong { font-weight: 600; }
+
+  /* ── Body ── */
+  .doc-body {
+    padding: 36px 48px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .section {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--divider);
+  }
+
+  .section:last-child { border-bottom: none; padding-bottom: 0; }
+  .section:first-child { padding-top: 0; }
+
+  .section-title {
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 1.05rem;
+    font-weight: normal;
+    color: var(--text);
+    margin-bottom: 12px;
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+  }
+
+  .section-num {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    min-width: 18px;
+  }
+
+  .section p {
+    font-size: 0.9rem;
+    color: #3A4660;
+    line-height: 1.75;
+    margin-bottom: 10px;
+  }
+
+  .section p:last-child { margin-bottom: 0; }
+
+  /* ── Data table ── */
+  .data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85rem;
+    margin-top: 14px;
+  }
+
+  .data-table th {
+    text-align: left;
+    font-size: 0.68rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--subtle);
+    font-weight: 600;
+    padding: 0 12px 8px;
+    border-bottom: 1px solid var(--divider);
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  .data-table th:first-child { padding-left: 0; }
+
+  .data-table td {
+    padding: 10px 12px;
+    color: #3A4660;
+    vertical-align: top;
+    border-bottom: 1px solid #F0F2F8;
+    line-height: 1.5;
+  }
+
+  .data-table td:first-child { padding-left: 0; font-weight: 500; color: var(--text); }
+  .data-table tr:last-child td { border-bottom: none; }
+
+  .badge {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    padding: 2px 8px;
+    border-radius: 20px;
+    vertical-align: middle;
+  }
+
+  .badge-none { background: var(--green-bg); color: var(--green); }
+  .badge-local { background: var(--accent-lt); color: var(--accent); }
+
+  /* ── Third party block ── */
+  .third-party-card {
+    background: var(--bg);
+    border: 1px solid var(--divider);
+    border-radius: 8px;
+    padding: 16px 18px;
+    margin-top: 14px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .tp-logo {
+    width: 36px;
+    height: 36px;
+    background: #1A1A2E;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    flex-shrink: 0;
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: -0.03em;
+  }
+
+  .tp-info { flex: 1; }
+  .tp-name { font-weight: 600; font-size: 0.88rem; color: var(--text); margin-bottom: 4px; }
+  .tp-desc { font-size: 0.82rem; color: var(--subtle); line-height: 1.55; }
+
+  /* ── Contact ── */
+  .contact-link {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 500;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.15s;
+  }
+
+  .contact-link:hover { border-color: var(--accent); }
+  .contact-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
+
+  /* ── Footer ── */
+  .doc-footer {
+    text-align: center;
+    padding: 24px;
+    font-size: 0.78rem;
+    color: var(--subtle);
+    background: var(--bg);
+    border-top: 1px solid var(--divider);
+    margin-top: 40px;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .doc-head   { padding: 28px 24px 24px; }
+    .doc-body   { padding: 24px 24px 32px; }
+    .tldr       { margin: 24px 24px 0; }
+    .doc-title  { font-size: 1.4rem; }
+    .doc-meta   { gap: 12px; }
+    .data-table { display: block; overflow-x: auto; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+
+<header class="site-header">
+  <a class="app-wordmark" href="#">
+    <div class="app-icon">💰</div>
+    <span class="app-name">Tasarrufla</span>
+  </a>
+</header>
+
+<main class="doc-wrap">
+  <div class="doc-card">
+
+    <div class="doc-head">
+      <p class="doc-eyebrow">Yasal Belge</p>
+      <h1 class="doc-title">Gizlilik Politikası</h1>
+      <div class="doc-meta">
+        <span>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <rect x="2" y="4" width="12" height="10" rx="1.5" stroke="#6B7A99" stroke-width="1.4"/>
+            <path d="M5 2v3M11 2v3M2 8h12" stroke="#6B7A99" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          Yürürlük tarihi: 3 Temmuz 2025
+        </span>
+        <span>
+          <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <circle cx="8" cy="8" r="6" stroke="#6B7A99" stroke-width="1.4"/>
+            <path d="M8 5v3.5l2 1.5" stroke="#6B7A99" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+          Sürüm 1.0
+        </span>
+      </div>
+    </div>
+
+    <div class="tldr" style="margin-bottom: 0; margin-top: 32px; margin-left: 48px; margin-right: 48px;">
+      <p class="tldr-label">Kısaca</p>
+      <p>
+        <strong>Tasarrufla uygulaması hiçbir kişisel veri toplamaz, saklamaz veya paylaşmaz.</strong>
+        Tüm finansal verileriniz yalnızca cihazınızda yerel olarak depolanır ve bizimle ya da
+        üçüncü taraflarla paylaşılmaz.
+      </p>
+    </div>
+
+    <div class="doc-body">
+
+      <div class="section">
+        <h2 class="section-title"><span class="section-num">01</span> Giriş</h2>
+        <p>
+          Bu Gizlilik Politikası, Tasarrufla mobil uygulamasının ("Uygulama") kişisel verilerinizi
+          nasıl ele aldığını açıklamaktadır. Uygulamayı kullanarak bu politikayı okumuş ve
+          kabul etmiş sayılırsınız.
+        </p>
+        <p>
+          Tasarrufla; gelir/gider takibi, yatırım portföyü yönetimi ve tasarruf hedefleri için
+          tasarlanmış kişisel bir finans uygulamasıdır. Uygulama tamamen yerel olarak çalışır.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title"><span class="section-num">02</span> Topladığımız Veriler</h2>
+        <p>Aşağıdaki tablo, uygulama içinde işlenen veri türlerini özetlemektedir:</p>
+
+        <div style="overflow-x: auto;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Veri türü</th>
+                <th>Örnek</th>
+                <th>Nerede saklanır?</th>
+                <th>Dışarı gönderilir mi?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Gelir / Gider kayıtları</td>
+                <td>Tutar, kategori, tarih</td>
+                <td><span class="badge badge-local">Cihaz içi</span></td>
+                <td><span class="badge badge-none">Hayır</span></td>
+              </tr>
+              <tr>
+                <td>Portföy bilgileri</td>
+                <td>Hisse adı, adet, maliyet</td>
+                <td><span class="badge badge-local">Cihaz içi</span></td>
+                <td><span class="badge badge-none">Hayır</span></td>
+              </tr>
+              <tr>
+                <td>Borç / Alacak kayıtları</td>
+                <td>Tutar, kişi adı, tarih</td>
+                <td><span class="badge badge-local">Cihaz içi</span></td>
+                <td><span class="badge badge-none">Hayır</span></td>
+              </tr>
+              <tr>
+                <td>Abonelik bilgileri</td>
+                <td>Servis adı, tutar</td>
+                <td><span class="badge badge-local">Cihaz içi</span></td>
+                <td><span class="badge badge-none">Hayır</span></td>
+              </tr>
+              <tr>
+                <td>Fiyat verileri (döviz, altın, kripto)</td>
+                <td>Anlık kur bilgisi</td>
+                <td>Geçici önbellek, cihaz içi</td>
+                <td><span class="badge badge-none">Hayır</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p style="margin-top: 16px;">
+          Adınız, e-posta adresiniz, telefon numaranız, konum bilginiz veya
+          cihaz kimliğiniz gibi kişisel tanımlayıcı bilgiler kesinlikle toplanmaz.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title"><span class="section-num">03</span> Veri Saklama</h2>
+        <p>
+          Girdiğiniz tüm veriler cihazınızın yerel depolama alanında (SharedPreferences)
+          saklanır. Bu verilere yalnızca siz erişebilirsiniz; sunucularımıza ya da
+          bulut sistemlerine aktarılmaz.
+        </p>
+        <p>
+          Uygulamayı sildiğinizde tüm yerel veriler de kalıcı olarak silinir.
+          Verilerinizin yedeklenmesi ve korunması tamamen sizin sorumluluğunuzdadır.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title"><span class="section-num">04</span> Üçüncü Taraf Hizmetler</h2>
+        <p>
+          Uygulama, canlı finansal fiyat verisi almak için yalnızca aşağıdaki
+          dış servisi kullanmaktadır:
+        </p>
+
+        <div class="third-party-card">
+          <div class="tp-logo">12D</div>
+          <div class="tp-info">
+            <p class="tp-name">Twelve Data API</p>
+            <p class="tp-desc">
+              Döviz, altın, gümüş ve kripto para fiyatlarını almak için kullanılır.
+              Bu servis sorgularına yalnızca sembol bilgisi (ör. "USD/TRY") gönderilir;
+              hiçbir kişisel veri iletilmez. Twelve Data'nın kendi gizlilik politikası
+              twelvedata.com adresinde mevcuttur.
+            </p>
+          </div>
+        </div>
+
+        <p style="margin-top: 14px;">
+          Analitik araçları, reklam ağları, sosyal medya SDK'ları veya kilitlenme
+          raporlama hizmetleri kullanılmamaktadır.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title"><span class="section-num">05</span> Çocukların Gizliliği</h2>
+        <p>
+          Uygulama, 13 yaşın altındaki çocuklara yönelik değildir. Çocuklara ait
+          bilerek herhangi bir kişisel veri toplanmaz. Ebeveynlerin veya
+          vasilerin bu konuda endişesi varsa bizimle iletişime geçebilirler.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title"><span class="section-num">06</span> Politika Değişiklikleri</h2>
+        <p>
+          Bu gizlilik politikasını zaman zaman güncelleyebiliriz. Önemli değişiklikler
+          yeni bir yürürlük tarihi ile bu sayfada yayımlanır. Uygulamayı kullanmaya
+          devam etmeniz güncel politikayı kabul ettiğiniz anlamına gelir.
+        </p>
+      </div>
+
+      <div class="section">
+        <h2 class="section-title"><span class="section-num">07</span> İletişim</h2>
+        <p>
+          Bu gizlilik politikasıyla ilgili soru veya talepleriniz için aşağıdaki
+          adrese e-posta gönderebilirsiniz:
+        </p>
+        <p>
+          <a class="contact-link" href="mailto:akdgn.2012@gmail.com">akdgn.2012@gmail.com</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer class="doc-footer">
+  © 2025 Tasarrufla · Tüm hakları saklıdır
+</footer>
