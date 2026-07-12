@@ -28,7 +28,6 @@
     min-height: 100vh;
   }
 
-  /* ── Header ── */
   .site-header {
     background: var(--header-bg);
     padding: 28px 24px;
@@ -56,14 +55,12 @@
   }
 
   .app-name {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     font-weight: 700;
     font-size: 1.2rem;
     color: #FFFFFF;
     letter-spacing: -0.01em;
   }
 
-  /* ── Document shell ── */
   .doc-wrap {
     max-width: 700px;
     margin: 0 auto;
@@ -78,7 +75,6 @@
     overflow: hidden;
   }
 
-  /* ── Doc top ── */
   .doc-head {
     padding: 40px 48px 32px;
     border-bottom: 1px solid var(--divider);
@@ -99,7 +95,6 @@
     font-weight: normal;
     color: var(--text);
     line-height: 1.25;
-    text-wrap: balance;
     margin-bottom: 16px;
   }
 
@@ -109,12 +104,10 @@
     flex-wrap: wrap;
     font-size: 0.82rem;
     color: var(--subtle);
-    font-variant-numeric: tabular-nums;
   }
 
   .doc-meta span { display: flex; align-items: center; gap: 5px; }
 
-  /* ── TLDR box ── */
   .tldr {
     background: var(--green-bg);
     border-left: 3px solid var(--green);
@@ -132,15 +125,9 @@
     margin-bottom: 6px;
   }
 
-  .tldr p {
-    font-size: 0.9rem;
-    color: #0A5C3B;
-    line-height: 1.55;
-  }
-
+  .tldr p { font-size: 0.9rem; color: #0A5C3B; line-height: 1.55; }
   .tldr strong { font-weight: 600; }
 
-  /* ── Body ── */
   .doc-body {
     padding: 36px 48px 48px;
     display: flex;
@@ -172,7 +159,6 @@
     font-weight: 700;
     letter-spacing: 0.05em;
     color: var(--accent);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     min-width: 18px;
   }
 
@@ -185,7 +171,6 @@
 
   .section p:last-child { margin-bottom: 0; }
 
-  /* ── Data table ── */
   .data-table {
     width: 100%;
     border-collapse: collapse;
@@ -202,7 +187,6 @@
     font-weight: 600;
     padding: 0 12px 8px;
     border-bottom: 1px solid var(--divider);
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
   }
 
   .data-table th:first-child { padding-left: 0; }
@@ -231,7 +215,6 @@
   .badge-none { background: var(--green-bg); color: var(--green); }
   .badge-local { background: var(--accent-lt); color: var(--accent); }
 
-  /* ── Third party block ── */
   .third-party-card {
     background: var(--bg);
     border: 1px solid var(--divider);
@@ -251,7 +234,6 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
     flex-shrink: 0;
     color: #fff;
     font-weight: 700;
@@ -263,7 +245,6 @@
   .tp-name { font-weight: 600; font-size: 0.88rem; color: var(--text); margin-bottom: 4px; }
   .tp-desc { font-size: 0.82rem; color: var(--subtle); line-height: 1.55; }
 
-  /* ── Contact ── */
   .contact-link {
     color: var(--accent);
     text-decoration: none;
@@ -273,9 +254,7 @@
   }
 
   .contact-link:hover { border-color: var(--accent); }
-  .contact-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 2px; }
 
-  /* ── Footer ── */
   .doc-footer {
     text-align: center;
     padding: 24px;
@@ -286,13 +265,11 @@
     margin-top: 40px;
   }
 
-  /* ── Responsive ── */
   @media (max-width: 600px) {
-    .doc-head   { padding: 28px 24px 24px; }
-    .doc-body   { padding: 24px 24px 32px; }
-    .tldr       { margin: 24px 24px 0; }
-    .doc-title  { font-size: 1.4rem; }
-    .doc-meta   { gap: 12px; }
+    .doc-head { padding: 28px 24px 24px; }
+    .doc-body { padding: 24px 24px 32px; }
+    .tldr     { margin: 24px 24px 0; }
+    .doc-title { font-size: 1.4rem; }
     .data-table { display: block; overflow-x: auto; }
   }
 
@@ -320,14 +297,14 @@
             <rect x="2" y="4" width="12" height="10" rx="1.5" stroke="#6B7A99" stroke-width="1.4"/>
             <path d="M5 2v3M11 2v3M2 8h12" stroke="#6B7A99" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
-          Yürürlük tarihi: 3 Temmuz 2025
+          Yürürlük tarihi: 13 Temmuz 2026
         </span>
         <span>
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true">
             <circle cx="8" cy="8" r="6" stroke="#6B7A99" stroke-width="1.4"/>
             <path d="M8 5v3.5l2 1.5" stroke="#6B7A99" stroke-width="1.4" stroke-linecap="round"/>
           </svg>
-          Sürüm 1.0
+          Sürüm 1.1
         </span>
       </div>
     </div>
@@ -420,7 +397,7 @@
         </p>
         <p>
           Uygulamayı sildiğinizde tüm yerel veriler de kalıcı olarak silinir.
-          Verilerinizin yedeklenmesi ve korunması tamamen sizin sorumluluğunuzdadır.
+          Verilerinizin yedeklenmesi için "Daha Fazla → Veri → Yedek Al" özelliğini kullanabilirsiniz.
         </p>
       </div>
 
@@ -428,18 +405,28 @@
         <h2 class="section-title"><span class="section-num">04</span> Üçüncü Taraf Hizmetler</h2>
         <p>
           Uygulama, canlı finansal fiyat verisi almak için yalnızca aşağıdaki
-          dış servisi kullanmaktadır:
+          kamuya açık servisleri kullanmaktadır:
         </p>
 
         <div class="third-party-card">
-          <div class="tp-logo">12D</div>
+          <div class="tp-logo">YF</div>
           <div class="tp-info">
-            <p class="tp-name">Twelve Data API</p>
+            <p class="tp-name">Yahoo Finance</p>
             <p class="tp-desc">
-              Döviz, altın, gümüş ve kripto para fiyatlarını almak için kullanılır.
-              Bu servis sorgularına yalnızca sembol bilgisi (ör. "USD/TRY") gönderilir;
-              hiçbir kişisel veri iletilmez. Twelve Data'nın kendi gizlilik politikası
-              twelvedata.com adresinde mevcuttur.
+              Hisse senedi ve kripto para fiyatlarını almak için kullanılır.
+              Sorgularda yalnızca sembol bilgisi (ör. "GARAN.IS", "BTC-USD") gönderilir;
+              hiçbir kişisel veri iletilmez.
+            </p>
+          </div>
+        </div>
+
+        <div class="third-party-card">
+          <div class="tp-logo">TR</div>
+          <div class="tp-info">
+            <p class="tp-name">Truncgil Finance</p>
+            <p class="tp-desc">
+              Türkiye piyasası altın ve döviz fiyatlarını almak için kullanılır.
+              Sorgularda hiçbir kişisel veri iletilmez; yalnızca genel piyasa fiyatı alınır.
             </p>
           </div>
         </div>
@@ -454,8 +441,7 @@
         <h2 class="section-title"><span class="section-num">05</span> Çocukların Gizliliği</h2>
         <p>
           Uygulama, 13 yaşın altındaki çocuklara yönelik değildir. Çocuklara ait
-          bilerek herhangi bir kişisel veri toplanmaz. Ebeveynlerin veya
-          vasilerin bu konuda endişesi varsa bizimle iletişime geçebilirler.
+          bilerek herhangi bir kişisel veri toplanmaz.
         </p>
       </div>
 
@@ -471,11 +457,10 @@
       <div class="section">
         <h2 class="section-title"><span class="section-num">07</span> İletişim</h2>
         <p>
-          Bu gizlilik politikasıyla ilgili soru veya talepleriniz için aşağıdaki
-          adrese e-posta gönderebilirsiniz:
+          Bu gizlilik politikasıyla ilgili soru veya talepleriniz için:
         </p>
         <p>
-          <a class="contact-link" href="mailto:tasarrufla@gmail.com">tasarrufla@gmail.com</a>
+          <a class="contact-link" href="mailto:akdgn.2012@gmail.com">akdgn.2012@gmail.com</a>
         </p>
       </div>
 
@@ -484,5 +469,5 @@
 </main>
 
 <footer class="doc-footer">
-  © 2025 Tasarrufla · Tüm hakları saklıdır
+  © 2026 Tasarrufla · Tüm hakları saklıdır
 </footer>
